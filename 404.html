@@ -1,4 +1,5 @@
 <!DOCTYPE html><html><head>
+  <meta name="robots" content="noindex, nofollow">
   <!--
     If you are serving your web app in a path other than the root, change the
     href value below to reflect the base path you are serving from.
@@ -15,7 +16,6 @@
   <base href="/Pricehopmeownibahaheheeh_3Dstore/">
 
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex, nofollow">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="A new Flutter project.">
 
@@ -30,6 +30,7 @@
 
   <title>PriceHop 3D Store (test)</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="main.dart.js" as="script">
   <style id="splash-screen-style">
     html {
       height: 100%
@@ -130,7 +131,7 @@
             if (!api.available()) {
               return resolve(JSON.stringify({ ok: false, error: 'Extension not installed' }));
             }
-            var id = 'rpc_' + Math.random().toString(36).substring(2) + '_' + Date.now();
+            var id = 'rpc_' + crypto.randomUUID();
             pending[id] = resolve;
             setTimeout(function () {
               if (pending[id]) {
@@ -138,7 +139,7 @@
                 resolve(JSON.stringify({ ok: false, error: 'Timed out' }));
               }
             }, timeoutMs || 15000);
-            window.postMessage({ type: 'PRICEHOP_RPC', id: id, method: method, params: JSON.parse(paramsJson) }, '*');
+            window.postMessage({ type: 'PRICEHOP_RPC', id: id, method: method, params: JSON.parse(paramsJson) }, window.location.origin);
           });
         }
       };
