@@ -35,7 +35,8 @@ if (!window._flutter) {
 }
 _flutter.buildConfig = {"engineRevision":"e4b8dca3f1b4ede4c30371002441c88c12187ed6","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}]};
 
-
-// The drawing engine comes from this site, not from Google's server: one connection less before the
-// first screen, and it works where that server is slow or blocked.
-_flutter.loader.load({ config: { canvasKitBaseUrl: "canvaskit/" } });
+_flutter.loader.load({
+  serviceWorkerSettings: {
+    serviceWorkerVersion: "3399818585" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
+  }
+});
