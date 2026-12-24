@@ -30,6 +30,7 @@
 
   <title>PriceHop 3D Store (test)</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="main.dart.js" as="script">
   <style id="splash-screen-style">
     html {
       height: 100%
@@ -130,7 +131,7 @@
             if (!api.available()) {
               return resolve(JSON.stringify({ ok: false, error: 'Extension not installed' }));
             }
-            var id = 'rpc_' + Math.random().toString(36).substring(2) + '_' + Date.now();
+            var id = 'rpc_' + crypto.randomUUID();
             pending[id] = resolve;
             setTimeout(function () {
               if (pending[id]) {
@@ -138,7 +139,7 @@
                 resolve(JSON.stringify({ ok: false, error: 'Timed out' }));
               }
             }, timeoutMs || 15000);
-            window.postMessage({ type: 'PRICEHOP_RPC', id: id, method: method, params: JSON.parse(paramsJson) }, '*');
+            window.postMessage({ type: 'PRICEHOP_RPC', id: id, method: method, params: JSON.parse(paramsJson) }, window.location.origin);
           });
         }
       };
