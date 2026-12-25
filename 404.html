@@ -134,8 +134,10 @@
     <rect width="1600" height="450" fill="url(#sky)"/>
     <rect y="449" width="1600" height="451" fill="url(#sand)"/>
   </svg>
-  <p id="splash-branding" aria-hidden="true">Opening PriceHop…</p>
+  <p id="splash-branding">Opening PriceHop…</p>
   <script>
+    // Behind the app by then, but screen readers would still find it.
+    addEventListener('flutter-first-frame', function () { document.getElementById('splash-branding')?.remove(); });
     // Ensure browsers do not hold stale cached bundles on GitHub Pages
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function(registrations) {
