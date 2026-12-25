@@ -17,12 +17,12 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Compare prices for the same product across Amazon, Flipkart, Myntra and other Indian stores.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="pricehop_main">
+  <meta name="apple-mobile-web-app-title" content="PriceHop">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
@@ -95,6 +95,21 @@
       bottom: 0;
       right: 0;
     }
+
+    /* Only for a slow connection: it shows after 3 seconds. */
+    #splash-branding {
+      position: fixed;
+      top: 60%;
+      width: 100%;
+      margin: 0;
+      text-align: center;
+      font: 600 16px system-ui, sans-serif;
+      color: #1B3B36;
+      opacity: 0;
+      animation: splash-text 0.4s 3s forwards;
+    }
+
+    @keyframes splash-text { to { opacity: 1 } }
   </style>
   <script id="splash-screen-script">
     function removeSplashFromWeb() {
@@ -119,6 +134,7 @@
     <rect width="1600" height="450" fill="url(#sky)"/>
     <rect y="449" width="1600" height="451" fill="url(#sand)"/>
   </svg>
+  <p id="splash-branding" aria-hidden="true">Opening PriceHop…</p>
   <script>
     // Ensure browsers do not hold stale cached bundles on GitHub Pages
     if ('serviceWorker' in navigator) {
